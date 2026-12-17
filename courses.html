@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Наши курсы — Lingua Space | Английский для повседневной жизни, работы и экзаменов</title>
+  <meta name="description" content="Каталог курсов Lingua Space: General English от 4 900 ₽, Speaking Club от 2 900 ₽, English for Work от 6 900 ₽ и Exam Preparation от 5 900 ₽ в месяц. Демонстрационные цены.">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Наши курсы — Lingua Space">
+  <meta property="og:description" content="Четыре программы английского для разных целей. Подберите курс или пройдите тест.">
+  <meta property="og:image" content="assets/images/hero-classroom.jpg">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/data/site.js" defer></script>
+  <script src="js/data/courses.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/ui.js" defer></script>
+  <script src="js/pages/courses.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Lingua Space — на главную">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#102B4E"/><path d="M13 10.5v15h9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.5" cy="12.5" r="3.6" fill="#5AB8FF"/></svg>
+        <span>Lingua <em>Space</em></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="courses.html" aria-current="page">Наши курсы</a>
+        <a href="quiz.html">Подбор курса</a>
+        <a href="teachers.html">Преподаватели</a>
+        <a href="about.html">О школе</a>
+        <a href="contacts.html">Контакты</a>
+        <a class="btn btn--primary nav-mobile-cta" href="quiz.html">Подобрать курс</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm header-cta" href="quiz.html">Подобрать курс</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Наши курсы</span>
+        </nav>
+        <h1>Наши курсы</h1>
+        <p>Четыре программы для разных целей: повседневное общение, разговорная практика, работа и карьера, подготовка к экзаменам. Выберите подходящую или пройдите тест — он подскажет, с чего начать.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="catalog-title">Каталог образовательных программ</h2>
+
+        <p class="note note--boxed catalog-note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+          <span>Все цены условные и используются исключительно для демонстрации. Стоимость указана за один месяц обучения.</span>
+        </p>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <noscript>
+            <p class="note">Для отображения каталога включите JavaScript.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="courses-cta-title">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-content">
+            <h2 id="courses-cta-title">Не уверены, какой курс выбрать?</h2>
+            <p>Ответьте на 6 вопросов о целях, уровне и свободном времени — QuizLab Course Finder порекомендует программу и формат занятий.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--light btn--lg" href="quiz.html">
+              Подобрать курс
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--outline-light" href="contacts.html">Задать вопрос администратору</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="logo" href="index.html" aria-label="Lingua Space — на главную">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M13 10.5v15h9.5" fill="none" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.5" cy="12.5" r="3.6" fill="#2F86F6"/></svg>
+            <span>Lingua <em>Space</em></span>
+          </a>
+          <p>Небольшая языковая школа для подростков и взрослых. Помогаем использовать английский в реальной жизни, а не просто учить правила.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Разделы</h2>
+          <ul class="footer-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="courses.html">Наши курсы</a></li>
+            <li><a href="quiz.html">Подбор курса</a></li>
+            <li><a href="teachers.html">Преподаватели</a></li>
+            <li><a href="about.html">О школе</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Программы</h2>
+          <ul class="footer-list">
+            <li><a href="courses.html#course-general">General English</a></li>
+            <li><a href="courses.html#course-speaking">Speaking Club</a></li>
+            <li><a href="courses.html#course-work">English for Work</a></li>
+            <li><a href="courses.html#course-exam">Exam Preparation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Контакты</h2>
+          <ul class="footer-contacts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>г. Москва, ул. Учебная, д. 10, офис 25 <em>(демо)</em></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              <a href="mailto:hello@lingua-space.example">hello@lingua-space.example</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+              <span>Пн–пт: 10:00–20:00, сб: 10:00–16:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer"><strong>Демонстрационный проект QuizLab.</strong> Lingua Space — вымышленная языковая школа. Названия курсов, цены, отзывы, преподаватели, адрес, телефон и электронная почта являются условными и приведены только для демонстрации. Форма заявки не отправляет и не сохраняет данные.</p>
+
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Lingua Space · демонстрационный сайт</span>
+        <span>Портфолио QuizLab</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно «Подробнее о курсе» -->
+  <dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dialog-scroll" data-course-dialog-content></div>
+  </dialog>
+</body>
+</html>
