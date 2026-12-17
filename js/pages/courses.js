@@ -5,7 +5,6 @@
 (function () {
   var LS = window.LS;
   var esc = LS.utils.esc;
-  var icons = LS.utils.icons;
 
   var grid = document.getElementById("catalog-grid");
   var dialog = document.getElementById("course-dialog");
@@ -13,32 +12,47 @@
 
   if (!grid || !dialog || !dialogContent) return;
 
-  /* Каталог */
+  function priceMarkup(course) {
+    return (
+      '<p class="price">' +
+      '<span class="price-prefix">от</span>' +
+      "<strong>" + esc(LS.courses.formatPrice(course.price)) + "</strong>" +
+      '<span class="price-unit">' + esc(course.priceUnit) + "</span>" +
+      "</p>"
+    );
+  }
+
+  /* Каталог: редакционные строки с чередованием сторон */
+  var total = LS.courses.list.length;
+
   grid.innerHTML = LS.courses.list
     .map(function (course, index) {
       return (
-        '<article class="course-card reveal" id="course-' + esc(course.id) + '" style="transition-delay:' + (index % 2) * 80 + 'ms">' +
+        '<article class="course-card catalog-row reveal' + (index % 2 ? " is-flipped" : "") + '" id="course-' + esc(course.id) + '" style="transition-delay:60ms">' +
         '<div class="course-media">' +
         '<img src="' + esc(course.image) + '" alt="' + esc(course.imageAlt) + '" width="1200" height="800" loading="' + (index < 2 ? "eager" : "lazy") + '">' +
-        '<span class="chip chip--on-image">' + esc(course.badge) + "</span>" +
         "</div>" +
         '<div class="course-body">' +
+        '<div class="course-top">' +
+        '<span class="course-index">0' + (index + 1) + " / 0" + total + "</span>" +
+        '<span class="course-tag">' + esc(course.badge) + "</span>" +
+        "</div>" +
         '<h2 class="course-title">' + esc(course.name) + "</h2>" +
         '<p class="course-desc">' + esc(course.description) + "</p>" +
-        '<p class="course-for"><span>Для кого:</span> ' + esc(course.forWhom) + "</p>" +
-        '<ul class="course-facts" aria-label="Параметры курса">' +
-        "<li>Уровень: " + esc(course.level) + "</li>" +
-        "<li>" + esc(course.duration) + "</li>" +
-        "<li>Группа " + esc(course.groupSize) + "</li>" +
-        "</ul>" +
-        '<div class="course-price">' +
-        '<span class="price-prefix">от</span>' +
-        "<strong>" + esc(LS.courses.formatPrice(course.price)) + "</strong>" +
-        '<span class="price-unit">' + esc(course.priceUnit) + "</span>" +
+        '<div class="course-info">' +
+        '<div><span class="meta-label">Для кого</span><p class="course-for">' + esc(course.forWhom) + "</p></div>" +
+        '<dl class="spec-list" aria-label="Параметры курса">' +
+        "<dt>Уровень</dt><dd>" + esc(course.level) + "</dd>" +
+        "<dt>Длительность</dt><dd>" + esc(course.duration) + "</dd>" +
+        "<dt>Группа</dt><dd>" + esc(course.groupSize) + "</dd>" +
+        "</dl>" +
         "</div>" +
+        '<div class="course-foot">' +
+        priceMarkup(course) +
         '<div class="course-actions">' +
         '<button class="btn btn--ghost btn--sm" type="button" data-course-details="' + esc(course.id) + '" aria-haspopup="dialog">Подробнее</button>' +
         '<a class="btn btn--primary btn--sm" href="quiz.html?course=' + encodeURIComponent(course.id) + '">Подобрать этот курс</a>' +
+        "</div>" +
         "</div>" +
         "</div>" +
         "</article>"
@@ -53,14 +67,16 @@
       '<img src="' + esc(course.image) + '" alt="' + esc(course.imageAlt) + '" width="1200" height="800">' +
       "</div>" +
       '<div class="dialog-body">' +
-      '<span class="chip">' + esc(course.badge) + "</span>" +
+      '<span class="dialog-tag">' + esc(course.badge) + "</span>" +
       '<h2 id="course-dialog-title">' + esc(course.name) + "</h2>" +
-      '<p class="course-desc">' + esc(course.description) + "</p>" +
-      '<p class="course-for"><span>Для кого:</span> ' + esc(course.forWhom) + "</p>" +
-      '<div class="dialog-meta">' +
-      "<div><span>Уровень</span><strong>" + esc(course.level) + "</strong></div>" +
-      "<div><span>Длительность</span><strong>" + esc(course.duration) + "</strong></div>" +
-      "<div><span>Размер группы</span><strong>" + esc(course.groupSize) + "</strong></div>" +
+      '<p class="dialog-lead">' + esc(course.description) + "</p>" +
+      '<div class="dialog-cols">' +
+      '<div><span class="meta-label">Для кого</span><p class="course-for">' + esc(course.forWhom) + "</p></div>" +
+      '<dl class="dialog-meta">' +
+      "<dt>Уровень</dt><dd>" + esc(course.level) + "</dd>" +
+      "<dt>Длительность</dt><dd>" + esc(course.duration) + "</dd>" +
+      "<dt>Размер группы</dt><dd>" + esc(course.groupSize) + "</dd>" +
+      "</dl>" +
       "</div>" +
       '<h3 class="dialog-subtitle">Что входит в программу</h3>' +
       '<ul class="check-list">' +
@@ -71,11 +87,7 @@
         .join("") +
       "</ul>" +
       '<div class="dialog-footer">' +
-      '<div class="course-price">' +
-      '<span class="price-prefix">от</span>' +
-      "<strong>" + esc(LS.courses.formatPrice(course.price)) + "</strong>" +
-      '<span class="price-unit">' + esc(course.priceUnit) + "</span>" +
-      "</div>" +
+      priceMarkup(course) +
       '<div class="course-actions">' +
       '<a class="btn btn--primary" href="quiz.html?course=' + encodeURIComponent(course.id) + '">Подобрать этот курс</a>' +
       '<button class="btn btn--ghost" type="button" data-dialog-close>Закрыть</button>' +

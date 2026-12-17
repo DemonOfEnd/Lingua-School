@@ -6,7 +6,7 @@ window.LS = window.LS || {};
 
 LS.site = {
   name: "Lingua Space",
-  tagline: "Английский, который открывает новые возможности",
+  tagline: "Английский для работы, учёбы и повседневной жизни",
   demo: true,
   demoLabel: "Демонстрационный проект QuizLab",
 

@@ -98,7 +98,7 @@ window.LS = window.LS || {};
       '<div class="form-success-icon">' + icons.check + "</div>" +
       "<h2>Спасибо! Ваша заявка подготовлена.</h2>" +
       "<p>Наш администратор свяжется с вами для уточнения деталей.</p>" +
-      '<p class="chip chip--beige">' + esc(values.name) + " · " + esc(courseName) + "</p>" +
+      '<p class="success-summary">' + esc(values.name) + " · " + esc(courseName) + "</p>" +
       '<p class="form-demo">Демонстрационный режим: заявка не отправлена и не сохранена. В рабочем проекте её можно передать в CRM, на почту или в мессенджер администратора.</p>' +
       '<div class="form-success-actions">' +
       '<button class="btn btn--primary" type="button" data-lead-success-action>' + esc(buttonLabel) + "</button>" +

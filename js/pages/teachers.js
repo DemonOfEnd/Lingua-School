@@ -1,5 +1,5 @@
 /**
- * Страница «Преподаватели»: карточки рендерятся из js/data/teachers.js.
+ * Страница «Преподаватели»: профили рендерятся из js/data/teachers.js.
  */
 (function () {
   var LS = window.LS;
@@ -7,25 +7,31 @@
   var root = document.getElementById("teachers-grid");
   if (!root) return;
 
+  var total = LS.teachers.length;
+
   root.innerHTML = LS.teachers
     .map(function (teacher, index) {
       return (
-        '<article class="teacher-card reveal" style="transition-delay:' + index * 80 + 'ms">' +
+        '<article class="teacher-card reveal" style="transition-delay:60ms">' +
         '<div class="teacher-photo">' +
         '<img src="' + esc(teacher.photo) + '" alt="' + esc(teacher.photoAlt) + '" width="900" height="1200" loading="lazy">' +
         "</div>" +
         '<div class="teacher-body">' +
+        '<span class="teacher-index">0' + (index + 1) + " / 0" + total + "</span>" +
         '<h2 class="teacher-name">' + esc(teacher.name) + "</h2>" +
         '<p class="teacher-role">' + esc(teacher.role) + "</p>" +
         '<p class="teacher-desc">' + esc(teacher.description) + "</p>" +
-        '<ul class="course-facts" aria-label="Специализация">' +
+        '<dl class="teacher-facts">' +
+        "<div><dt>Специализация</dt><dd>" +
         teacher.focus
           .map(function (item) {
-            return "<li>" + esc(item) + "</li>";
+            return esc(item);
           })
-          .join("") +
-        "</ul>" +
-        '<p class="teacher-exp"><span>' + esc(teacher.experience) + "</span></p>" +
+          .join(" · ") +
+        "</dd></div>" +
+        "<div><dt>Образование</dt><dd>" + esc(teacher.education) + "</dd></div>" +
+        "<div><dt>Опыт</dt><dd>" + esc(teacher.experience) + "</dd></div>" +
+        "</dl>" +
         "</div>" +
         "</article>"
       );

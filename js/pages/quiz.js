@@ -200,9 +200,9 @@
         return (
           '<label class="option' + (isSelected ? " is-selected" : "") + '">' +
           '<input type="radio" name="quiz-option" value="' + esc(option.id) + '"' + (isSelected ? " checked" : "") + ">" +
-          '<span class="option-radio" aria-hidden="true"></span>' +
           '<span class="option-key" aria-hidden="true">' + (LETTERS[i] || i + 1) + "</span>" +
           '<span class="option-text">' + esc(option.text) + "</span>" +
+          '<span class="option-radio" aria-hidden="true"></span>' +
           "</label>"
         );
       })
@@ -362,8 +362,8 @@
         '<p class="alt-price">от ' + esc(C.formatPrice(alt.price)) + " " + esc(alt.priceUnit) + "</p>" +
         "</div>" +
         '<div class="alt-actions">' +
-        '<a class="btn btn--ghost btn--sm" href="courses.html#course-' + encodeURIComponent(alt.id) + '">Подробнее о курсе</a>' +
         '<a class="btn btn--primary btn--sm" href="quiz.html?course=' + encodeURIComponent(alt.id) + '">Подобрать этот курс</a>' +
+        '<a class="btn btn--ghost btn--sm" href="courses.html#course-' + encodeURIComponent(alt.id) + '">Подробнее о курсе</a>' +
         "</div>" +
         "</section>"
       : "";
@@ -380,23 +380,23 @@
 
     resultRoot.innerHTML =
       '<div class="result">' +
-      '<section class="result-card" aria-labelledby="result-heading">' +
       '<div class="result-head">' +
-      '<span class="chip chip--solid">Персональная рекомендация</span>' +
+      '<h2 class="result-kicker" id="result-heading" tabindex="-1">Мы подобрали программу для вас</h2>' +
       '<span class="note">Результат основан на ваших ответах</span>' +
       "</div>" +
+      '<section class="result-card" aria-labelledby="result-heading">' +
       '<div class="result-main">' +
       '<div class="result-media"><img src="' + esc(course.image) + '" alt="' + esc(course.imageAlt) + '" width="1200" height="800"></div>' +
-      "<div>" +
-      '<h2 class="result-kicker" id="result-heading" tabindex="-1">Мы подобрали программу для вас</h2>' +
+      '<div class="result-info">' +
+      '<p class="result-label">Рекомендуемая программа</p>' +
       '<p class="result-course">' + esc(course.name) + "</p>" +
       '<p class="result-desc">' + esc(course.description) + "</p>" +
       '<ul class="result-meta" aria-label="Параметры курса">' +
-      '<li class="chip chip--beige">Уровень: ' + esc(course.level) + "</li>" +
-      '<li class="chip chip--beige">' + esc(course.duration) + "</li>" +
-      '<li class="chip chip--beige">Группа ' + esc(course.groupSize) + "</li>" +
+      "<li><span>Уровень</span><strong>" + esc(course.level) + "</strong></li>" +
+      "<li><span>Длительность</span><strong>" + esc(course.duration) + "</strong></li>" +
+      "<li><span>Группа</span><strong>" + esc(course.groupSize) + "</strong></li>" +
       "</ul>" +
-      '<div class="result-price">' +
+      '<div class="price result-price">' +
       '<span class="price-prefix">от</span>' +
       "<strong>" + esc(C.formatPrice(course.price)) + "</strong>" +
       '<span class="price-unit">' + esc(course.priceUnit) + "</span>" +
@@ -412,27 +412,29 @@
       "</section>" +
 
       '<div class="result-grid">' +
-      '<section class="result-block result-block--delayed" aria-labelledby="result-why-title">' +
+      '<section class="result-block" aria-labelledby="result-why-title">' +
       '<h3 id="result-why-title">Почему программа подходит именно под ваши ответы</h3>' +
       '<ul class="reasons">' + reasonsHtml + "</ul>" +
       "</section>" +
 
       '<div class="result-side">' +
-      '<section class="result-block result-block--delayed" aria-labelledby="result-format-title">' +
+      '<section class="result-block" aria-labelledby="result-format-title">' +
       '<h3 id="result-format-title">Рекомендуемый формат занятий</h3>' +
       '<div class="format-card">' +
-      '<span class="float-icon" aria-hidden="true">' + icons.users + "</span>" +
-      "<div><strong>" + esc(rec.format.title) + "</strong><span>" + esc(rec.format.detail) + "</span></div>" +
+      '<span class="format-label">Формат</span>' +
+      "<strong>" + esc(rec.format.title) + "</strong>" +
+      '<span class="format-detail">' + esc(rec.format.detail) + "</span>" +
       "</div>" +
       '<div class="format-card">' +
-      '<span class="float-icon" aria-hidden="true">' + icons.clock + "</span>" +
-      "<div><strong>Нагрузка: " + esc(optionText("q5", state.answers.q5)) + "</strong><span>" + esc(rec.format.schedule) + "</span></div>" +
+      '<span class="format-label">Нагрузка</span>' +
+      "<strong>" + esc(optionText("q5", state.answers.q5)) + "</strong>" +
+      '<span class="format-detail">' + esc(rec.format.schedule) + "</span>" +
       "</div>" +
       "</section>" +
 
-      '<section class="result-block result-block--delayed" aria-labelledby="result-cost-title">' +
+      '<section class="result-block" aria-labelledby="result-cost-title">' +
       '<h3 id="result-cost-title">Стоимость</h3>' +
-      '<div class="result-price result-price--block">' +
+      '<div class="price result-price result-price--block">' +
       '<span class="price-prefix">от</span>' +
       "<strong>" + esc(C.formatPrice(course.price)) + "</strong>" +
       '<span class="price-unit">' + esc(course.priceUnit) + "</span>" +

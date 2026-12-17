@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подбор курса — QuizLab Course Finder | Lingua Space</title>
   <meta name="description" content="Пройдите тест из 6 вопросов и узнайте, какой курс английского подойдёт именно вам. QuizLab Course Finder подберёт программу с учётом целей, уровня и свободного времени.">
-  <meta name="theme-color" content="#0b1f3a">
+  <meta name="theme-color" content="#f1eee8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Какой курс английского подойдёт именно вам? — Lingua Space">
   <meta property="og:description" content="Ответьте на несколько вопросов, и мы подберём программу с учётом ваших целей, уровня и свободного времени.">
@@ -30,8 +30,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html" aria-label="Lingua Space — на главную">
-        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#102B4E"/><path d="M13 10.5v15h9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.5" cy="12.5" r="3.6" fill="#5AB8FF"/></svg>
-        <span>Lingua <em>Space</em></span>
+        <span class="logo-word">Lingua</span>
+        <span class="logo-sub">Space</span>
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Основное меню">
@@ -44,34 +44,68 @@
         <a class="btn btn--primary nav-mobile-cta" href="quiz.html">Подобрать курс</a>
       </nav>
 
-      <a class="btn btn--primary btn--sm header-cta" href="quiz.html">Подобрать курс</a>
+      <a class="btn btn--primary header-cta" href="quiz.html">Подобрать курс</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main id="main">
+<main id="main">
     <section class="quiz-page" aria-labelledby="quiz-title">
       <div class="container">
         <div class="quiz-shell">
 
           <!-- Интро -->
           <div class="quiz-intro" id="quiz-intro">
-            <span class="chip">QuizLab Course Finder</span>
-            <h1 id="quiz-title">Какой курс английского подойдёт именно вам?</h1>
-            <p>Ответьте на несколько вопросов, и мы подберём программу с учётом ваших целей, уровня и свободного времени.</p>
+            <div class="quiz-intro-grid">
+              <div class="quiz-intro-main">
+                <p class="label">QuizLab Course Finder</p>
+                <h1 id="quiz-title">Какой курс английского подойдёт именно вам?</h1>
+                <p>Ответьте на несколько вопросов, и мы подберём программу с учётом ваших целей, уровня и свободного времени.</p>
 
-            <div id="quiz-pref-slot"></div>
+                <div id="quiz-pref-slot"></div>
 
-            <div class="quiz-panel quiz-panel--intro">
-              <ul class="quiz-facts" aria-label="О тесте">
-                <li class="chip chip--beige">6 коротких вопросов</li>
-                <li class="chip chip--beige">≈ 1 минута</li>
-                <li class="chip chip--beige">Без регистрации</li>
-              </ul>
-              <button class="btn btn--primary btn--lg" id="quiz-start" type="button">Начать подбор</button>
-              <p class="note" id="quiz-start-hint">6 коротких вопросов, около минуты. Тест ни к чему не обязывает.</p>
+                <div class="quiz-panel quiz-panel--intro">
+                  <ul class="quiz-facts" aria-label="О тесте">
+                    <li>6 вопросов</li>
+                    <li>около минуты</li>
+                    <li>без регистрации</li>
+                  </ul>
+                  <button class="btn btn--primary btn--lg" id="quiz-start" type="button">Начать подбор</button>
+                  <p class="note" id="quiz-start-hint">6 коротких вопросов, около минуты. Тест ни к чему не обязывает.</p>
+                </div>
+              </div>
+
+              <aside class="quiz-intro-side" aria-labelledby="quiz-topics-title">
+                <h2 id="quiz-topics-title">Что спросим</h2>
+                <ol class="quiz-topics">
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">01</span>
+                    <div><strong>Цель</strong><span>Для чего вам нужен английский</span></div>
+                  </li>
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">02</span>
+                    <div><strong>Уровень</strong><span>Как вы оцениваете свой текущий уровень</span></div>
+                  </li>
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">03</span>
+                    <div><strong>Сложности</strong><span>Что для вас сейчас самое сложное</span></div>
+                  </li>
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">04</span>
+                    <div><strong>Формат</strong><span>Индивидуально, группа, клуб или онлайн</span></div>
+                  </li>
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">05</span>
+                    <div><strong>Время</strong><span>Сколько часов в неделю готовы уделять</span></div>
+                  </li>
+                  <li class="quiz-topic">
+                    <span class="quiz-topic-num">06</span>
+                    <div><strong>Старт</strong><span>Когда вы хотите начать</span></div>
+                  </li>
+                </ol>
+              </aside>
             </div>
           </div>
 
@@ -88,57 +122,59 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-top">
         <div class="footer-about">
-          <a class="logo" href="index.html" aria-label="Lingua Space — на главную">
-            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M13 10.5v15h9.5" fill="none" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.5" cy="12.5" r="3.6" fill="#2F86F6"/></svg>
-            <span>Lingua <em>Space</em></span>
+          <a class="logo logo--light" href="index.html" aria-label="Lingua Space — на главную">
+            <span class="logo-word">Lingua</span>
+            <span class="logo-sub">Space</span>
           </a>
           <p>Небольшая языковая школа для подростков и взрослых. Помогаем использовать английский в реальной жизни, а не просто учить правила.</p>
         </div>
 
-        <div>
-          <h2 class="footer-title">Разделы</h2>
-          <ul class="footer-list">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="courses.html">Наши курсы</a></li>
-            <li><a href="quiz.html">Подбор курса</a></li>
-            <li><a href="teachers.html">Преподаватели</a></li>
-            <li><a href="about.html">О школе</a></li>
-            <li><a href="contacts.html">Контакты</a></li>
-          </ul>
-        </div>
+        <div class="footer-cols">
+          <div>
+            <h2 class="footer-title">Разделы</h2>
+            <ul class="footer-list">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="courses.html">Наши курсы</a></li>
+              <li><a href="quiz.html">Подбор курса</a></li>
+              <li><a href="teachers.html">Преподаватели</a></li>
+              <li><a href="about.html">О школе</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </div>
 
-        <div>
-          <h2 class="footer-title">Программы</h2>
-          <ul class="footer-list">
-            <li><a href="courses.html#course-general">General English</a></li>
-            <li><a href="courses.html#course-speaking">Speaking Club</a></li>
-            <li><a href="courses.html#course-work">English for Work</a></li>
-            <li><a href="courses.html#course-exam">Exam Preparation</a></li>
-          </ul>
-        </div>
+          <div>
+            <h2 class="footer-title">Программы</h2>
+            <ul class="footer-list">
+              <li><a href="courses.html#course-general">General English</a></li>
+              <li><a href="courses.html#course-speaking">Speaking Club</a></li>
+              <li><a href="courses.html#course-work">English for Work</a></li>
+              <li><a href="courses.html#course-exam">Exam Preparation</a></li>
+            </ul>
+          </div>
 
-        <div>
-          <h2 class="footer-title">Контакты</h2>
-          <ul class="footer-contacts">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <span>г. Москва, ул. Учебная, д. 10, офис 25 <em>(демо)</em></span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-              <a href="tel:+70000000000">+7 (000) 000-00-00</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
-              <a href="mailto:hello@lingua-space.example">hello@lingua-space.example</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
-              <span>Пн–пт: 10:00–20:00, сб: 10:00–16:00</span>
-            </li>
-          </ul>
+          <div>
+            <h2 class="footer-title">Контакты</h2>
+            <ul class="footer-contacts">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>г. Москва, ул. Учебная, д. 10, офис 25 <em>(демо)</em></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+                <a href="mailto:hello@lingua-space.example">hello@lingua-space.example</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+                <span>Пн–пт: 10:00–20:00, сб: 10:00–16:00</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
